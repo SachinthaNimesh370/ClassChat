@@ -28,7 +28,7 @@ import json
 # ──────────────────────────────────────────────
 # Server Configuration
 # ──────────────────────────────────────────────
-HOST = '127.0.0.1'
+HOST = '0.0.0.0'  # Listen on all network interfaces (allows LAN connections)
 PORT = 12347
 
 # Dictionary to store connected clients: { username: client_socket }

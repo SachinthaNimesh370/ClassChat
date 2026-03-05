@@ -18,7 +18,8 @@ import sys
 # ──────────────────────────────────────────────
 # Client Configuration
 # ──────────────────────────────────────────────
-HOST = '127.0.0.1'
+# Will be set at runtime - user enters the server's IP address
+HOST = None
 PORT = 12347
 
 
@@ -59,16 +60,22 @@ def receive_messages(client_socket, stop_event):
 
 def start_client():
     """Start the ClassChat client."""
+    global HOST
+    
+    # Ask for server IP address
+    print("=" * 50)
+    print("       ClassChat Client - Task 03")
+    print("=" * 50)
+    server_ip = input("Enter server IP address (press Enter for 127.0.0.1): ").strip()
+    HOST = server_ip if server_ip else '127.0.0.1'
     
     # Create TCP socket
     client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     
     try:
         # Connect to ClassChat server
+        print(f"[ClassChat] Connecting to {HOST}:{PORT}...")
         client_socket.connect((HOST, PORT))
-        print("=" * 50)
-        print("       ClassChat Client - Task 03")
-        print("=" * 50)
         
         # Receive the username prompt from server
         prompt = client_socket.recv(1024).decode('utf-8')
