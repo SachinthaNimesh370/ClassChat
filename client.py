@@ -14,6 +14,7 @@ Usage: python client.py
 import socket
 import threading
 import sys
+import argparse
 
 # ──────────────────────────────────────────────
 # Client Configuration
@@ -140,4 +141,15 @@ def start_client():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='ClassChat Client')
+    parser.add_argument('--host', default='127.0.0.1',
+                        help='Server host/IP to connect to (default: 127.0.0.1)')
+    parser.add_argument('--port', type=int, default=12347,
+                        help='Server port to connect to (default: 12347)')
+    args = parser.parse_args()
+
+    # Override module-level HOST and PORT
+    HOST = args.host
+    PORT = args.port
+
     start_client()

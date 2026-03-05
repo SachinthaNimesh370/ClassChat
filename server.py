@@ -24,6 +24,7 @@ Usage: python server.py
 import socket
 import threading
 import json
+import argparse
 
 # ──────────────────────────────────────────────
 # Server Configuration
@@ -262,4 +263,15 @@ def start_server():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='ClassChat Server')
+    parser.add_argument('--host', default='0.0.0.0',
+                        help='Host/IP to bind the server (default: 0.0.0.0)')
+    parser.add_argument('--port', type=int, default=12347,
+                        help='Port to bind the server (default: 12347)')
+    args = parser.parse_args()
+
+    # Override module-level HOST and PORT
+    HOST = args.host
+    PORT = args.port
+
     start_server()

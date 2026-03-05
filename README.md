@@ -84,6 +84,36 @@ Bob will see:
 
 ---
 
+## Run on the Same Wi‑Fi (Multiple Computers)
+
+To use `server.py` and `client.py` from different computers connected to the same Wi‑Fi:
+
+1. On the computer that will run the server, find its local IP address:
+
+```powershell
+# Windows
+ipconfig
+# look for the IPv4 address under your Wi‑Fi adapter (e.g. 192.168.1.23)
+```
+
+2. Start the server (binds to all interfaces by default):
+
+```bash
+py server.py
+# or explicitly: py server.py --host 0.0.0.0 --port 12347
+```
+
+3. On each other computer, run the client and point it to the server IP you found:
+
+```bash
+py client.py --host 192.168.1.23 --port 12347
+```
+
+4. If clients cannot connect, check Windows Firewall on the server machine and allow inbound TCP on port `12347` or temporarily disable the firewall for testing.
+
+Security note: binding to `0.0.0.0` exposes the server to your local network. For classroom/safe networks this is fine; do not expose it on untrusted networks.
+
+
 ## Port Reference
 
 | Task | Server File | Port |
